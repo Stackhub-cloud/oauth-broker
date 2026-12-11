@@ -31,13 +31,13 @@ HTTPS :443 / auth.stackhub.cloud
    Docker build arguments, labels, or the Inbox deployment.
 
 ```sh
-git clone https://github.com/microstacks/oauth-broker.git
+git clone https://github.com/Stackhub-cloud/oauth-broker.git
 cd oauth-broker
 sudo bash setup-credentials.sh
-sudo stack deploy github.com/microstacks/oauth-broker 127.0.0.1
-curl -fsS http://127.0.0.1:18080/health
+sudo stack deploy github.com/Stackhub-cloud/oauth-broker 127.0.0.1
+curl -fsS --retry 30 --retry-all-errors --retry-delay 2 http://127.0.0.1:18080/health
 sudo docker compose up -d
-curl -fsS https://auth.stackhub.cloud/health
+curl -fsS --retry 30 --retry-all-errors --retry-delay 2 https://auth.stackhub.cloud/health
 ```
 
 Caddy obtains and renews a public certificate on TCP 443 using the TLS-ALPN
