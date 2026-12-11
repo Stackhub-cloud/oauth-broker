@@ -2,10 +2,11 @@
   "version": 1,
   "type": "gateway",
   "image": {"name": "caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7"},
-  "command": ["caddy"],
-  "args": ["reverse-proxy", "--from", ":18080", "--to", "http://127.0.0.1:80"],
+  "command": ["/bin/sh"],
+  "args": ["-ec", "exec caddy run --config - --adapter caddyfile <<'CADDYFILE'\n{\n\tadmin off\n\tauto_https disable_redirects\n\tservers {\n\t\tprotocols h1 h2\n\t}\n\tcert_issuer acme {\n\t\tdisable_http_challenge\n\t}\n\tlog {\n\t\tformat filter {\n\t\t\twrap json\n\t\t\tfields {\n\t\t\t\trequest>uri delete\n\t\t\t\trequest>headers>Authorization delete\n\t\t\t\trequest>headers>Cookie delete\n\t\t\t}\n\t\t}\n\t}\n}\n\nauth.stackhub.cloud {\n\treverse_proxy 127.0.0.1:80\n}\nCADDYFILE\n"],
   "env": [{"key": "com.microstacks.block.bind", "value": "true"}],
-  "endpoints": [{"port": 18080, "protocol": "tcp"}],
+  "endpoints": [{"port": 443, "protocol": "tcp"}],
+  "volumes": [{"type": "volume", "source": "stackhub-oauth-caddy-data", "target": "/data"}],
   "mode": "relative",
   "health": {"disabled": true}
 }
