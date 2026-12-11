@@ -1,0 +1,17 @@
+# Copyright 2026 Infranet Technologies, PBC
+# Author: Ashish Thakwani
+# SPDX-License-Identifier: BUSL-1.1
+name: oauth-broker-edge
+services:
+  caddy:
+    image: caddy@sha256:ba5419d52b77fc3e52d78418342ed27f009d9d36dbae790d12a5dfbbde1b4ab7
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - config:/config
+
+volumes:
+  certificates:
+  config:

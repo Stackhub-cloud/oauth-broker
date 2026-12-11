@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "type": "component",
+  "name": "oauth-broker",
+  "path": "/",
+  "hash": "1a5464a02e89757c858e9f44416aa90a",
+  "rank": 1,
+  "image": {"name": "microstacks/oauth-broker@sha256:761feb08265f172bb3b0fac66a670a02a2e8b7423c9b5f80040c52cf9bb636d7"},
+  "command": ["node"],
+  "args": ["--env-file=/run/stackhub-oauth/broker.env", "/app/server.mjs"],
+  "env": [
+    {"key": "com.microstacks.block.bind", "value": "true"},
+    {"key": "INBOX_BROKER_PUBLIC_ORIGIN", "value": "https://auth.stackhub.cloud"},
+    {"key": "PORT", "value": "8080"}
+  ],
+  "endpoints": [{"port": 8080, "virtual": 80, "protocol": "tcp"}],
+  "volumes": [
+    {"type": "bind", "source": "/etc/stackhub-oauth/broker.env", "target": "/run/stackhub-oauth/broker.env"}
+  ],
+  "mode": "relative",
+  "health": {"disabled": true}
+}

@@ -1,0 +1,4 @@
+.env
+*.env
+*.pem
+client_secret*.json
